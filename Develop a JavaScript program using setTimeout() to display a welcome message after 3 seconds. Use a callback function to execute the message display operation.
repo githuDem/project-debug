@@ -1,0 +1,15 @@
+// Callback function to display the welcome message
+function showWelcomeMessage() {
+    console.log("Welcome to Frontend Development!");
+}
+
+// Function using setTimeout() with the callback
+function greetUser(callback) {
+    console.log("Please wait, loading...");
+    
+    // Execute the callback after 3000 milliseconds (3 seconds)
+    setTimeout(callback, 3000);
+}
+
+// Calling the function and passing showWelcomeMessage as the callback
+greetUser(showWelcomeMessage);
