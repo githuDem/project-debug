@@ -1,0 +1,33 @@
+// Create an array of employee objects
+const employees = [
+    { employeeId: 101, name: "Rahul Sharma", department: "IT", salary: 65000, performanceRating: 4.5 },
+    { employeeId: 102, name: "Priya Verma", department: "HR", salary: 52000, performanceRating: 3.9 },
+    { employeeId: 103, name: "Amit Patel", department: "IT", salary: 78000, performanceRating: 4.8 },
+    { employeeId: 104, name: "Sneha Gupta", department: "Finance", salary: 60000, performanceRating: 4.0 },
+    { employeeId: 105, name: "Vikram Singh", department: "Marketing", salary: 55000, performanceRating: 4.2 }
+];
+
+// 1. Display employees whose performance rating is greater than 4
+const highPerformers = employees.filter(function(emp) {
+    return emp.performanceRating > 4;
+});
+console.log("1. Employees with Rating > 4:", highPerformers);
+
+// 2. Find the employee receiving the highest salary
+const highestPaid = employees.reduce(function(maxEmp, currentEmp) {
+    return (currentEmp.salary > maxEmp.salary) ? currentEmp : maxEmp;
+});
+console.log("2. Highest Paid Employee:", highestPaid);
+
+// 3. Calculate the average salary
+const totalSalary = employees.reduce(function(sum, emp) {
+    return sum + emp.salary;
+}, 0);
+const averageSalary = totalSalary / employees.length;
+console.log("3. Average Salary: Rs.", averageSalary);
+
+// 4. Display employees belonging to the IT department
+const itEmployees = employees.filter(function(emp) {
+    return emp.department === "IT";
+});
+console.log("4. IT Department Employees:", itEmployees);
