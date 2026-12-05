@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Search Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        /* Search Bar Layout */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        /* Result Card Styling */
+        .result-card {
+            background-color: #f8f9fa;
+            border-left: 5px solid #007bff;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .result-card h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .result-card p {
+            margin: 6px 0;
+            color: #333;
+        }
+        .error-msg {
+            color: #d9534f;
+            background-color: #fdf2f2;
+            border: 1px solid #f5c6cb;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Employee Directory Search</h2>
+
+    <!-- Search Input & Button -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Enter employee name (e.g., Rahul Sharma)">
+        <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- Container where matching employee details will be displayed -->
+    <div id="resultContainer"></div>
+</div>
+
+<script>
+    // 1. Array of Employee Objects
+    const employees = [
+        {
+            employeeId: "EMP101",
+            name: "Rahul Sharma",
+            department: "IT",
+            designation: "Frontend Developer",
+            salary: 55000
+        },
+        {
+            employeeId: "EMP102",
+            name: "Priya Verma",
+            department: "HR",
+            designation: "HR Manager",
+            salary: 62000
+        },
+        {
+            employeeId: "EMP103",
+            name: "Amit Patel",
+            department: "Finance",
+            designation: "Senior Accountant",
+            salary: 58000
+        },
+        {
+            employeeId: "EMP104",
+            name: "Sneha Gupta",
+            department: "Marketing",
+            designation: "Digital Strategist",
+            salary: 50000
+        }
+    ];
+
+    // 2. Select DOM elements
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resultContainer = document.getElementById("resultContainer");
+
+    // 3. Search function using Array.find()
+    function searchEmployee() {
+        let query = searchInput.value.trim().toLowerCase();
+
+        // Check for empty input
+        if (query === "") {
+            resultContainer.innerHTML = `<p class="error-msg">Please enter an employee name to search.</p>`;
+            return;
+        }
+
+        // Use .find() to locate the matching employee object (case-insensitive)
+        let matchedEmployee = employees.find(function(emp) {
+            return emp.name.toLowerCase() === query;
+        });
+
+        // 4. Dynamically update the DOM based on search result
+        if (matchedEmployee) {
+            resultContainer.innerHTML = `
+                <div class="result-card">
+                    <h3>${matchedEmployee.name}</h3>
+                    <p><strong>Employee ID:</strong> ${matchedEmployee.employeeId}</p>
+                    <p><strong>Department:</strong> ${matchedEmployee.department}</p>
+                    <p><strong>Designation:</strong> ${matchedEmployee.designation}</p>
+                    <p><strong>Salary:</strong> Rs. ${matchedEmployee.salary}</p>
+                </div>
+            `;
+        } else {
+            resultContainer.innerHTML = `<p class="error-msg">No employee found with the name "${searchInput.value}".</p>`;
+        }
+    }
+
+    // 5. Attach click event listener to Search button
+    searchBtn.addEventListener("click", searchEmployee);
+</script>
+
+</body>
+</html>
