@@ -1,0 +1,11 @@
+// 1. Create an array of product prices
+const productPrices = [450, 1200, 899, 2500, 1000, 1750, 320];
+
+// 2. Use filter() to get prices strictly greater than Rs. 1,000
+const expensiveProducts = productPrices.filter(function(price) {
+    return price > 1000;
+});
+
+// 3. Display original and filtered prices
+console.log("All Product Prices:", productPrices);
+console.log("Prices Greater Than Rs. 1,000:", expensiveProducts);
