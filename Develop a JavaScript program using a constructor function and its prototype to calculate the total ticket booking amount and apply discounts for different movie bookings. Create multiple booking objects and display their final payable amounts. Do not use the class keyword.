@@ -1,0 +1,47 @@
+// 1. Constructor function (without using the 'class' keyword)
+function MovieBooking(bookingId, movieName, customerName, ticketPrice, numTickets) {
+    this.bookingId = bookingId;
+    this.movieName = movieName;
+    this.customerName = customerName;
+    this.ticketPrice = ticketPrice;
+    this.numTickets = numTickets;
+}
+
+// 2. Prototype method to calculate base total amount
+MovieBooking.prototype.calculateTotal = function() {
+    return this.ticketPrice * this.numTickets;
+};
+
+// 3. Prototype method to calculate discount and final payable amount
+MovieBooking.prototype.calculateFinalAmount = function() {
+    let total = this.calculateTotal();
+    let discount = 0;
+
+    // Apply slab-based discount (e.g., 20% for 5+ tickets, 10% for 3-4 tickets)
+    if (this.numTickets >= 5) {
+        discount = total * 0.20;
+    } else if (this.numTickets >= 3) {
+        discount = total * 0.10;
+    }
+
+    return total - discount;
+};
+
+// 4. Create multiple booking objects using 'new'
+let booking1 = new MovieBooking("BK101", "Interstellar", "Rahul Sharma", 250, 2);
+let booking2 = new MovieBooking("BK102", "Inception", "Priya Verma", 300, 4);
+let booking3 = new MovieBooking("BK103", "Dune: Part Two", "Amit Patel", 350, 6);
+
+// 5. Display booking details and final payable amounts
+let bookings = [booking1, booking2, booking3];
+
+bookings.forEach(function(b) {
+    let baseAmount = b.calculateTotal();
+    let finalAmount = b.calculateFinalAmount();
+    let saved = baseAmount - finalAmount;
+
+    console.log("Booking ID:", b.bookingId, "| Movie:", b.movieName, "| Customer:", b.customerName);
+    console.log("Tickets:", b.numTickets, "x Rs.", b.ticketPrice, "= Base Total: Rs.", baseAmount);
+    console.log("Discount Applied: Rs.", saved, "| Final Payable Amount: Rs.", finalAmount);
+    console.log("--------------------------------------------------");
+});
