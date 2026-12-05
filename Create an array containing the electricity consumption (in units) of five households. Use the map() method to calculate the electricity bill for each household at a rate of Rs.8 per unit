@@ -1,0 +1,16 @@
+// 1. Array containing electricity consumption (in units) of 5 households
+const unitsConsumed = [120, 250, 90, 310, 180];
+
+// 2. Use map() to calculate the bill for each household at Rs. 8 per unit
+const electricityBills = unitsConsumed.map(function(units) {
+    return units * 8;
+});
+
+// 3. Display the original units and calculated bills
+console.log("Units Consumed:", unitsConsumed);
+console.log("Electricity Bills (Rs.):", electricityBills);
+
+// Optional: Display household-wise breakdown
+electricityBills.forEach(function(bill, index) {
+    console.log("Household " + (index + 1) + ": " + unitsConsumed[index] + " units = Rs. " + bill);
+});
