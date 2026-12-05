@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Book Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        /* Header Section */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        header p {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #dcdde1;
+        }
+        /* Responsive Card Grid */
+        .book-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        /* Individual Book Card */
+        .book-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #3498db;
+            transition: transform 0.2s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        .badge {
+            display: inline-block;
+            background-color: #e1f0fa;
+            color: #2980b9;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .book-title {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        .book-info {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #555;
+        }
+        .book-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-top: 12px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Tech &amp; Fiction Book Store</h1>
+        <p>Browse our curated collection of books</p>
+    </header>
+
+    <!-- Container where JavaScript will inject Book Cards -->
+    <main class="book-container" id="bookList"></main>
+
+    <footer>
+        <p>&copy; 2026 Online Book Store</p>
+    </footer>
+
+    <script>
+        // 1. Array of book objects
+        const books = [
+            {
+                bookId: "B101",
+                title: "Clean Code",
+                author: "Robert C. Martin",
+                price: 550,
+                category: "Programming"
+            },
+            {
+                bookId: "B102",
+                title: "JavaScript: The Good Parts",
+                author: "Douglas Crockford",
+                price: 420,
+                category: "Web Development"
+            },
+            {
+                bookId: "B103",
+                title: "Atomic Habits",
+                author: "James Clear",
+                price: 399,
+                category: "Self-Help"
+            },
+            {
+                bookId: "B104",
+                title: "The Alchemist",
+                author: "Paulo Coelho",
+                price: 299,
+                category: "Fiction"
+            }
+        ];
+
+        // 2. Select the main container
+        const bookListContainer = document.getElementById("bookList");
+
+        // 3. Function to dynamically display all books as cards
+        function displayBooks() {
+            bookListContainer.innerHTML = "";
+
+            for (let i = 0; i < books.length; i++) {
+                let card = `
+                    <div class="book-card">
+                        <span class="badge">${books[i].category}</span>
+                        <h3 class="book-title">${books[i].title}</h3>
+                        <p class="book-info"><strong>Book ID:</strong> ${books[i].bookId}</p>
+                        <p class="book-info"><strong>Author:</strong> ${books[i].author}</p>
+                        <p class="book-price">Rs. ${books[i].price}</p>
+                    </div>
+                `;
+                bookListContainer.innerHTML += card;
+            }
+        }
+
+        // 4. Call function on page load
+        displayBooks();
+    </script>
+
+</body>
+</html>
