@@ -1,0 +1,78 @@
+// 1. Define the ATM class using ES6 'class' syntax
+class ATM {
+    constructor(initialBalance, pin) {
+        this.balance = initialBalance;
+        this.pin = pin;
+    }
+
+    // Method to check account balance (requires valid PIN)
+    checkBalance(enteredPin) {
+        if (enteredPin !== this.pin) {
+            console.log("Error: Invalid PIN! Cannot display balance.");
+            return;
+        }
+        console.log("Current Balance: Rs.", this.balance);
+    }
+
+    // Method to deposit money (requires valid PIN and positive amount)
+    deposit(enteredPin, amount) {
+        if (enteredPin !== this.pin) {
+            console.log("Error: Invalid PIN! Deposit failed.");
+            return;
+        }
+        if (amount <= 0 || isNaN(amount)) {
+            console.log("Error: Invalid deposit amount! Enter an amount greater than Rs. 0.");
+            return;
+        }
+        this.balance += amount;
+        console.log("Success: Rs.", amount, "deposited. Updated Balance: Rs.", this.balance);
+    }
+
+    // Method to withdraw money (requires valid PIN, positive amount, and sufficient balance)
+    withdraw(enteredPin, amount) {
+        if (enteredPin !== this.pin) {
+            console.log("Error: Invalid PIN! Withdrawal denied.");
+            return;
+        }
+        if (amount <= 0 || isNaN(amount)) {
+            console.log("Error: Invalid withdrawal amount! Enter an amount greater than Rs. 0.");
+            return;
+        }
+        if (amount > this.balance) {
+            console.log("Error: Insufficient balance! Available Balance: Rs.", this.balance);
+            return;
+        }
+        this.balance -= amount;
+        console.log("Success: Rs.", amount, "withdrawn. Remaining Balance: Rs.", this.balance);
+    }
+
+    // Method to change the ATM PIN (requires valid old PIN and valid new PIN)
+    changePin(oldPin, newPin) {
+        if (oldPin !== this.pin) {
+            console.log("Error: Incorrect current PIN! PIN change failed.");
+            return;
+        }
+        if (newPin === oldPin || !newPin) {
+            console.log("Error: New PIN must be valid and different from the old PIN.");
+            return;
+        }
+        this.pin = newPin;
+        console.log("Success: ATM PIN updated successfully!");
+    }
+}
+
+// 2. Create an ATM object using 'new'
+let myATM = new ATM(15000, 1234);
+
+// 3. Test all ATM operations (valid & invalid cases)
+myATM.checkBalance(1111);        // Invalid PIN
+myATM.checkBalance(1234);        // Valid PIN -> Rs. 15000
+
+myATM.deposit(1234, 5000);       // Valid deposit -> Rs. 20000
+myATM.withdraw(9999, 2000);      // Invalid PIN -> Denied
+myATM.withdraw(1234, 25000);     // Insufficient balance -> Denied
+myATM.withdraw(1234, 4000);      // Valid withdrawal -> Rs. 16000
+
+myATM.changePin(1111, 5678);     // Wrong old PIN -> Failed
+myATM.changePin(1234, 5678);     // Valid PIN change -> Success
+myATM.checkBalance(5678);        // Verify with new PIN -> Rs. 16000
