@@ -1,0 +1,23 @@
+// Function that accepts an array and returns a new array of unique roll numbers
+function removeDuplicateRolls(rollNumbers) {
+    let uniqueRolls = [];
+
+    for (let i = 0; i < rollNumbers.length; i++) {
+        // Check if the current roll number is NOT already in uniqueRolls
+        if (!uniqueRolls.includes(rollNumbers[i])) {
+            uniqueRolls.push(rollNumbers[i]);
+        }
+    }
+
+    return uniqueRolls;
+}
+
+// Original array containing duplicate roll numbers
+let originalRollNumbers = [101, 102, 103, 101, 104, 102, 105, 103];
+
+// Generate the new array with unique roll numbers
+let uniqueRollNumbers = removeDuplicateRolls(originalRollNumbers);
+
+// Display both arrays
+console.log("Original Roll Numbers:", originalRollNumbers);
+console.log("Unique Roll Numbers:", uniqueRollNumbers);
