@@ -1,0 +1,23 @@
+// Creating the employee object
+let employee = {
+    employeeId: 101,
+    name: "Rahul Sharma",
+    department: "IT",
+    salary: 50000
+};
+
+// 1. Display employee details
+console.log("Initial Employee Details:", employee);
+
+// 2. Increase the salary by 10%
+employee.salary = employee.salary + (employee.salary * 0.10);
+// Alternative shorthand: employee.salary *= 1.10;
+
+// 3. Add a property called experience
+employee.experience = "3 years";
+
+// 4. Delete the department property
+delete employee.department;
+
+// 5. Display the updated object
+console.log("Updated Employee Details:", employee);
