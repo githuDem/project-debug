@@ -1,0 +1,16 @@
+// 1. Array of shopping cart item objects
+const cart = [
+    { productName: "Laptop Bag", price: 1200, quantity: 1 },
+    { productName: "Wireless Mouse", price: 650, quantity: 2 },
+    { productName: "USB-C Cable", price: 300, quantity: 3 },
+    { productName: "Notebook", price: 150, quantity: 4 }
+];
+
+// 2. Use reduce() to calculate the total shopping amount
+const totalAmount = cart.reduce(function(accumulator, item) {
+    return accumulator + (item.price * item.quantity);
+}, 0); // <-- 0 is the initial value of accumulator
+
+// 3. Display the cart and total amount
+console.log("Shopping Cart Items:", cart);
+console.log("Total Shopping Amount: Rs.", totalAmount);
