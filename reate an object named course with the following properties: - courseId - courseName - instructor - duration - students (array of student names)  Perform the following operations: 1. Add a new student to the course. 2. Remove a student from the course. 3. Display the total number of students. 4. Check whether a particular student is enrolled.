@@ -1,0 +1,32 @@
+// Creating the course object with an array property 'students'
+let course = {
+    courseId: "CS101",
+    courseName: "Frontend Web Development",
+    instructor: "Prof. Ankit Verma",
+    duration: "8 Weeks",
+    students: ["Rahul", "Priya", "Amit", "Sneha"]
+};
+
+console.log("Initial Students:", course.students);
+
+// 1. Add a new student to the course
+course.students.push("Vikram");
+console.log("After Adding Vikram:", course.students);
+
+// 2. Remove a student from the course (e.g., remove "Amit")
+let index = course.students.indexOf("Amit");
+if (index !== -1) {
+    course.students.splice(index, 1);
+}
+console.log("After Removing Amit:", course.students);
+
+// 3. Display the total number of students
+console.log("Total Number of Students:", course.students.length);
+
+// 4. Check whether a particular student is enrolled (e.g., "Priya")
+let searchStudent = "Priya";
+if (course.students.includes(searchStudent)) {
+    console.log(searchStudent + " is enrolled in the course.");
+} else {
+    console.log(searchStudent + " is NOT enrolled in the course.");
+}
