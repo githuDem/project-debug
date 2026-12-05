@@ -1,0 +1,45 @@
+// 1. Constructor function (without using the 'class' keyword)
+function OnlineCourse(courseId, courseName, instructor, maxSeats) {
+    this.courseId = courseId;
+    this.courseName = courseName;
+    this.instructor = instructor;
+    this.maxSeats = maxSeats;
+    this.enrolledStudents = []; // Each course object gets its own independent array
+}
+
+// 2. Prototype method to enroll a student
+OnlineCourse.prototype.enrollStudent = function(studentName) {
+    if (this.enrolledStudents.length >= this.maxSeats) {
+        console.log("Enrollment failed for " + studentName + ": " + this.courseName + " is full!");
+    } else if (this.enrolledStudents.includes(studentName)) {
+        console.log(studentName + " is already enrolled in " + this.courseName + ".");
+    } else {
+        this.enrolledStudents.push(studentName);
+        console.log(studentName + " successfully enrolled in " + this.courseName + ".");
+    }
+};
+
+// 3. Prototype method to display total enrolled students
+OnlineCourse.prototype.displayTotalStudents = function() {
+    console.log("Course:", this.courseName, "(" + this.courseId + ") | Instructor:", this.instructor);
+    console.log("Enrolled Students:", this.enrolledStudents.join(", ") || "None");
+    console.log("Total Enrolled:", this.enrolledStudents.length, "/", this.maxSeats);
+    console.log("--------------------------------------------------");
+};
+
+// 4. Create multiple course objects using 'new'
+let jsCourse = new OnlineCourse("JS101", "Modern JavaScript", "Prof. Ankit Verma", 3);
+let htmlCourse = new OnlineCourse("WD102", "HTML & CSS Mastery", "Dr. Neha Kapoor", 5);
+
+// 5. Enroll students and display totals
+jsCourse.enrollStudent("Rahul Sharma");
+jsCourse.enrollStudent("Priya Verma");
+jsCourse.enrollStudent("Amit Patel");
+jsCourse.enrollStudent("Sneha Gupta"); // Exceeds maxSeats (3) -> shows capacity check
+
+htmlCourse.enrollStudent("Vikram Singh");
+htmlCourse.enrollStudent("Ananya Roy");
+
+console.log("\n--- Course Enrollment Summary ---");
+jsCourse.displayTotalStudents();
+htmlCourse.displayTotalStudents();
