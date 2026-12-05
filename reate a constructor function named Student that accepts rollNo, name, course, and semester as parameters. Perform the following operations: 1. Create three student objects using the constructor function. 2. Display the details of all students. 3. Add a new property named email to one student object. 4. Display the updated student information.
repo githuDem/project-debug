@@ -1,0 +1,25 @@
+// Constructor function named Student (capital 'S' by convention)
+function Student(rollNo, name, course, semester) {
+    this.rollNo = rollNo;
+    this.name = name;
+    this.course = course;
+    this.semester = semester;
+}
+
+// 1. Create three student objects using the 'new' keyword
+let student1 = new Student(101, "Rahul Sharma", "B.Tech CSE", 4);
+let student2 = new Student(102, "Priya Verma", "BCA", 2);
+let student3 = new Student(103, "Amit Patel", "MCA", 3);
+
+// 2. Display the details of all students
+console.log("--- Initial Student Details ---");
+console.log(student1);
+console.log(student2);
+console.log(student3);
+
+// 3. Add a new property named 'email' to one student object (student1)
+student1.email = "rahul.sharma@example.com";
+
+// 4. Display the updated student information
+console.log("--- Updated Student 1 Details ---");
+console.log(student1);
