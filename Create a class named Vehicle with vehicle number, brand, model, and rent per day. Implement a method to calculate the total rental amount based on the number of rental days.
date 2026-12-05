@@ -1,0 +1,35 @@
+// 1. Define the Vehicle class using ES6 'class' syntax
+class Vehicle {
+    constructor(vehicleNumber, brand, model, rentPerDay) {
+        this.vehicleNumber = vehicleNumber;
+        this.brand = brand;
+        this.model = model;
+        this.rentPerDay = rentPerDay;
+    }
+
+    // Method to calculate total rental amount based on number of rental days
+    calculateTotalRent(days) {
+        if (days <= 0 || isNaN(days)) {
+            console.log("Invalid number of rental days!");
+            return 0;
+        }
+        return this.rentPerDay * days;
+    }
+
+    // Optional helper method to display complete rental summary
+    displayRentalDetails(days) {
+        let totalAmount = this.calculateTotalRent(days);
+        console.log("Vehicle No:", this.vehicleNumber, "| Vehicle:", this.brand, this.model);
+        console.log("Rent Per Day: Rs.", this.rentPerDay, "| Rental Days:", days);
+        console.log("Total Rental Amount: Rs.", totalAmount);
+        console.log("--------------------------------------------------");
+    }
+}
+
+// 2. Create Vehicle objects using 'new'
+let vehicle1 = new Vehicle("MP09-AB-1234", "Hyundai", "Creta", 2500);
+let vehicle2 = new Vehicle("MP09-CD-5678", "Maruti Suzuki", "Swift", 1500);
+
+// 3. Calculate and display total rental amounts
+vehicle1.displayRentalDetails(4);
+vehicle2.displayRentalDetails(6);
