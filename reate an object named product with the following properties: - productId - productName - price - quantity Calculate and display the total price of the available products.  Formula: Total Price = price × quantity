@@ -1,0 +1,17 @@
+// Creating the product object
+let product = {
+    productId: "P101",
+    productName: "Wireless Keyboard",
+    price: 1200,
+    quantity: 4
+};
+
+// Calculate total price using: Total Price = price * quantity
+let totalPrice = product.price * product.quantity;
+
+// Display product details and total price
+console.log("Product ID:", product.productId);
+console.log("Product Name:", product.productName);
+console.log("Price per unit: Rs.", product.price);
+console.log("Available Quantity:", product.quantity);
+console.log("Total Price: Rs.", totalPrice);
