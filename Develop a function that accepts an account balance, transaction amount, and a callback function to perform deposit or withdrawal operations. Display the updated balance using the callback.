@@ -1,0 +1,40 @@
+// 1. Main function accepting balance, amount, and a callback function
+function processTransaction(balance, amount, callback) {
+    if (amount <= 0 || isNaN(amount)) {
+        console.log("Error: Invalid transaction amount! Enter an amount greater than Rs. 0.");
+        return;
+    }
+
+    console.log("Initial Balance: Rs.", balance, "| Transaction Amount: Rs.", amount);
+
+    // Invoke the callback function to perform the operation and display updated balance
+    callback(balance, amount);
+}
+
+// 2. Callback function for Deposit operation
+function depositOperation(balance, amount) {
+    let updatedBalance = balance + amount;
+    console.log("Transaction Type: Deposit");
+    console.log("Updated Balance: Rs.", updatedBalance);
+    console.log("------------------------------------------");
+}
+
+// 3. Callback function for Withdrawal operation
+function withdrawOperation(balance, amount) {
+    if (amount > balance) {
+        console.log("Transaction Type: Withdrawal");
+        console.log("Error: Insufficient balance! Transaction declined.");
+        console.log("Current Balance: Rs.", balance);
+        console.log("------------------------------------------");
+        return;
+    }
+    let updatedBalance = balance - amount;
+    console.log("Transaction Type: Withdrawal");
+    console.log("Updated Balance: Rs.", updatedBalance);
+    console.log("------------------------------------------");
+}
+
+// 4. Perform transactions by passing different callback functions
+processTransaction(10000, 3500, depositOperation);   // Deposit Rs. 3500 -> 13500
+processTransaction(10000, 4000, withdrawOperation);  // Withdraw Rs. 4000 -> 6000
+processTransaction(10000, 15000, withdrawOperation); // Insufficient balance check
