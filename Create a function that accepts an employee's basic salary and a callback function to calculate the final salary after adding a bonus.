@@ -1,0 +1,29 @@
+// 1. Main function accepting basic salary and a callback function
+function processSalary(basicSalary, callback) {
+    if (basicSalary <= 0 || isNaN(basicSalary)) {
+        console.log("Invalid basic salary entered!");
+        return;
+    }
+
+    // Invoke the callback function to calculate final salary with bonus
+    let finalSalary = callback(basicSalary);
+
+    console.log("Basic Salary: Rs.", basicSalary);
+    console.log("Final Salary (with Bonus): Rs.", finalSalary);
+    console.log("-----------------------------------");
+}
+
+// 2. Callback function to add a 15% bonus
+function addPercentageBonus(salary) {
+    let bonus = salary * 0.15;
+    return salary + bonus;
+}
+
+// 3. Another callback function to add a flat Rs. 5,000 bonus
+function addFlatBonus(salary) {
+    return salary + 5000;
+}
+
+// 4. Call processSalary with different callback functions
+processSalary(40000, addPercentageBonus);
+processSalary(40000, addFlatBonus);
