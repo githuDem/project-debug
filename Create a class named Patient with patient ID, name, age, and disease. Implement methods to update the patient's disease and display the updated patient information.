@@ -1,0 +1,37 @@
+// 1. Define the Patient class using ES6 'class' syntax
+class Patient {
+    constructor(patientId, name, age, disease) {
+        this.patientId = patientId;
+        this.name = name;
+        this.age = age;
+        this.disease = disease;
+    }
+
+    // Method to update the patient's disease
+    updateDisease(newDisease) {
+        if (!newDisease || newDisease.trim() === "") {
+            console.log("Error: Please enter a valid disease name.");
+            return;
+        }
+        this.disease = newDisease;
+        console.log("Disease record updated for " + this.name + ".");
+        this.displayPatientInfo();
+    }
+
+    // Method to display the patient's information
+    displayPatientInfo() {
+        console.log("Patient ID:", this.patientId, "| Name:", this.name, "| Age:", this.age, "| Disease:", this.disease);
+        console.log("--------------------------------------------------");
+    }
+}
+
+// 2. Create Patient objects using 'new'
+let patient1 = new Patient("P101", "Rahul Sharma", 32, "Viral Fever");
+let patient2 = new Patient("P102", "Priya Verma", 28, "Migraine");
+
+// 3. Display initial details, update disease, and display updated info
+patient1.displayPatientInfo();
+patient1.updateDisease("Dengue Fever");
+
+patient2.displayPatientInfo();
+patient2.updateDisease("Tension Headache");
