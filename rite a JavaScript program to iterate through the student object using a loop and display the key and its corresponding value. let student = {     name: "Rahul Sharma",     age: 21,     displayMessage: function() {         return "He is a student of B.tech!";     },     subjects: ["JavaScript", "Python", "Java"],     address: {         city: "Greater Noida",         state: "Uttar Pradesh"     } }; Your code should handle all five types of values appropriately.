@@ -1,0 +1,37 @@
+let student = {
+    name: "Rahul Sharma",
+    age: 21,
+    displayMessage: function() {
+        return "He is a student of B.tech!";
+    },
+    subjects: ["JavaScript", "Python", "Java"],
+    address: {
+        city: "Greater Noida",
+        state: "Uttar Pradesh"
+    }
+};
+
+// Iterate through the student object using a for...in loop
+for (let key in student) {
+    let value = student[key];
+
+    if (typeof value === "function") {
+        // 1. Function: invoke it using () to get the returned text
+        console.log(key + ": " + value());
+    } 
+    else if (Array.isArray(value)) {
+        // 2. Array: join elements with a comma
+        console.log(key + ": " + value.join(", "));
+    } 
+    else if (typeof value === "object" && value !== null) {
+        // 3. Nested Object: use an inner loop to print its keys and values
+        console.log(key + ":");
+        for (let subKey in value) {
+            console.log("   " + subKey + ": " + value[subKey]);
+        }
+    } 
+    else {
+        // 4 & 5. String and Number: print directly
+        console.log(key + ": " + value);
+    }
+}
