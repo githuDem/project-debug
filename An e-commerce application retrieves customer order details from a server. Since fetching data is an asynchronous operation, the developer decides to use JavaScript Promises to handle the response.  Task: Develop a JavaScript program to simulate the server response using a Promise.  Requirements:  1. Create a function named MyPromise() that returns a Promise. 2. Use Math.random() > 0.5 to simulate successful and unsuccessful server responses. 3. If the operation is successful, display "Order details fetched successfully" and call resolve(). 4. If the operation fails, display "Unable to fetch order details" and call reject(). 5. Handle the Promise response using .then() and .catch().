@@ -1,0 +1,29 @@
+// 1. Create a function named MyPromise() that returns a Promise
+function MyPromise() {
+    return new Promise(function(resolve, reject) {
+        console.log("Fetching order details from server...");
+
+        // Simulate asynchronous server delay (1.5 seconds)
+        setTimeout(function() {
+            // 2. Use Math.random() > 0.5 to simulate success or failure
+            if (Math.random() > 0.5) {
+                // 3. Display message and call resolve()
+                console.log("Order details fetched successfully");
+                resolve("Order #1024: Laptop, Wireless Mouse");
+            } else {
+                // 4. Display message and call reject()
+                console.log("Unable to fetch order details");
+                reject("Server Error 500: Request timed out");
+            }
+        }, 1500);
+    });
+}
+
+// 5. Handle the Promise response using .then() and .catch()
+MyPromise()
+    .then(function(orderData) {
+        console.log("Resolved Data:", orderData);
+    })
+    .catch(function(error) {
+        console.log("Rejected Reason:", error);
+    });
