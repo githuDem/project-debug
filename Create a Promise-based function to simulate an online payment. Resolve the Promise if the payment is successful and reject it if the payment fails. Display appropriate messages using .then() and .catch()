@@ -1,0 +1,24 @@
+// Function returning a Promise to simulate online payment
+function processPayment(amount, isPaymentSuccessful) {
+    return new Promise(function(resolve, reject) {
+        console.log("Processing payment of Rs.", amount, "...");
+
+        // Simulate a 2-second network delay
+        setTimeout(function() {
+            if (isPaymentSuccessful && amount > 0) {
+                resolve("Payment of Rs. " + amount + " was successful! Order confirmed.");
+            } else {
+                reject("Payment failed! Insufficient balance or invalid amount.");
+            }
+        }, 2000);
+    });
+}
+
+// Consuming the Promise using .then() and .catch()
+processPayment(1500, true)
+    .then(function(successMessage) {
+        console.log("SUCCESS:", successMessage);
+    })
+    .catch(function(errorMessage) {
+        console.log("ERROR:", errorMessage);
+    });
