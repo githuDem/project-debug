@@ -1,0 +1,48 @@
+// 1. Define the Book class using ES6 'class' syntax
+class Book {
+    constructor(bookId, title, author, isAvailable = true) {
+        this.bookId = bookId;
+        this.title = title;
+        this.author = author;
+        this.isAvailable = isAvailable; // Boolean: true = Available, false = Issued
+    }
+
+    // Method to issue a book
+    issueBook() {
+        if (this.isAvailable) {
+            this.isAvailable = false;
+            console.log("Success: '" + this.title + "' has been issued.");
+        } else {
+            console.log("Unavailable: '" + this.title + "' is already issued to someone else.");
+        }
+        this.displayStatus();
+    }
+
+    // Method to return a book
+    returnBook() {
+        if (!this.isAvailable) {
+            this.isAvailable = true;
+            console.log("Success: '" + this.title + "' has been returned.");
+        } else {
+            console.log("Notice: '" + this.title + "' was already available in the library.");
+        }
+        this.displayStatus();
+    }
+
+    // Helper method to display book details and current availability status
+    displayStatus() {
+        let statusText = this.isAvailable ? "Available" : "Issued (Not Available)";
+        console.log("Book ID:", this.bookId, "| Title:", this.title, "| Author:", this.author, "| Status:", statusText);
+        console.log("--------------------------------------------------");
+    }
+}
+
+// 2. Create Book objects using 'new'
+let book1 = new Book("B101", "Clean Code", "Robert C. Martin");
+let book2 = new Book("B102", "JavaScript: The Good Parts", "Douglas Crockford");
+
+// 3. Test issuing and returning books
+book1.displayStatus();
+book1.issueBook();      // Issues book1 (isAvailable becomes false)
+book1.issueBook();      // Attempting to issue again shows "Unavailable" message
+book1.returnBook();     // Returns book1 (isAvailable becomes true)
