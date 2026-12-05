@@ -1,0 +1,50 @@
+// 1. Define the BankAccount class using ES6 'class' syntax
+class BankAccount {
+    // Constructor initializes object properties when 'new' is called
+    constructor(accountHolder, balance) {
+        this.accountHolder = accountHolder;
+        this.balance = balance;
+    }
+
+    // Method to deposit money
+    deposit(amount) {
+        if (amount <= 0 || isNaN(amount)) {
+            console.log("Invalid deposit amount! Please enter an amount greater than Rs. 0.");
+            return;
+        }
+        this.balance += amount;
+        console.log("Deposited: Rs.", amount);
+        this.displayBalance();
+    }
+
+    // Method to withdraw money
+    withdraw(amount) {
+        if (amount <= 0 || isNaN(amount)) {
+            console.log("Invalid withdrawal amount! Please enter an amount greater than Rs. 0.");
+            return;
+        }
+        if (amount > this.balance) {
+            console.log("Insufficient balance! Withdrawal of Rs.", amount, "failed.");
+            this.displayBalance();
+            return;
+        }
+        this.balance -= amount;
+        console.log("Withdrawn: Rs.", amount);
+        this.displayBalance();
+    }
+
+    // Method to display the current/updated balance
+    displayBalance() {
+        console.log("Account Holder:", this.accountHolder, "| Updated Balance: Rs.", this.balance);
+        console.log("--------------------------------------------------");
+    }
+}
+
+// 2. Create an object (instance) of BankAccount
+let account1 = new BankAccount("Rahul Sharma", 10000);
+
+// 3. Perform deposit and withdrawal operations
+account1.displayBalance();
+account1.deposit(3500);
+account1.withdraw(4000);
+account1.withdraw(15000); // Tests insufficient balance check
