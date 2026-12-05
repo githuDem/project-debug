@@ -1,0 +1,53 @@
+// 1. Define the ShoppingCart class using ES6 'class' syntax
+class ShoppingCart {
+    constructor(customerName) {
+        this.customerName = customerName;
+        this.products = []; // Array to store product objects
+    }
+
+    // Method to add a product to the shopping cart
+    addProduct(productName, price, quantity = 1) {
+        if (price <= 0 || quantity <= 0 || isNaN(price) || isNaN(quantity)) {
+            console.log("Invalid product price or quantity!");
+            return;
+        }
+        let product = {
+            productName: productName,
+            price: price,
+            quantity: quantity
+        };
+        this.products.push(product);
+        console.log("Added to cart:", productName, "(Rs.", price, "x", quantity + ")");
+    }
+
+    // Method to calculate total shopping amount
+    calculateTotal() {
+        return this.products.reduce(function(total, item) {
+            return total + (item.price * item.quantity);
+        }, 0);
+    }
+
+    // Helper method to display cart summary and total bill
+    displayCart() {
+        console.log("\n--- Shopping Cart for " + this.customerName + " ---");
+        if (this.products.length === 0) {
+            console.log("Cart is empty.");
+            return;
+        }
+        this.products.forEach(function(item, index) {
+            console.log((index + 1) + ". " + item.productName + " - Rs. " + item.price + " x " + item.quantity + " = Rs. " + (item.price * item.quantity));
+        });
+        console.log("Total Shopping Amount: Rs.", this.calculateTotal());
+        console.log("--------------------------------------------------");
+    }
+}
+
+// 2. Create a ShoppingCart object using 'new'
+let cart1 = new ShoppingCart("Rahul Sharma");
+
+// 3. Add products and calculate total amount
+cart1.addProduct("Laptop Bag", 1200, 1);
+cart1.addProduct("Wireless Mouse", 650, 2);
+cart1.addProduct("USB-C Cable", 300, 3);
+
+cart1.displayCart();
