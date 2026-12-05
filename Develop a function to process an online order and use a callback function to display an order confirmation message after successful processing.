@@ -1,0 +1,34 @@
+// 1. Main function to process an online order and trigger a callback upon completion
+function processOrder(orderId, customerName, amount, callback) {
+    console.log("Processing Order #" + orderId + " for " + customerName + " (Amount: Rs. " + amount + ")...");
+
+    // Validate order details
+    if (amount <= 0 || isNaN(amount)) {
+        console.log("Order Failed: Invalid order amount!");
+        return;
+    }
+
+    // Simulate asynchronous order processing (2-second delay)
+    setTimeout(function() {
+        let orderDetails = {
+            orderId: orderId,
+            customerName: customerName,
+            amount: amount,
+            status: "Confirmed"
+        };
+
+        // Invoke the callback function after successful processing
+        callback(orderDetails);
+    }, 2000);
+}
+
+// 2. Callback function to display the order confirmation message
+function displayConfirmation(order) {
+    console.log("\n--- Order Confirmation ---");
+    console.log("Thank you, " + order.customerName + "!");
+    console.log("Order ID: #" + order.orderId + " | Total Paid: Rs. " + order.amount);
+    console.log("Status: " + order.status + " - Your order will be shipped soon.");
+}
+
+// 3. Call processOrder by passing order details and the callback function
+processOrder("ORD501", "Rahul Sharma", 2499, displayConfirmation);
