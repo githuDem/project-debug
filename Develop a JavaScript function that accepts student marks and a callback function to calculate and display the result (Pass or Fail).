@@ -1,0 +1,27 @@
+// 1. Main function accepting student marks and a callback function
+function evaluateResult(marks, callback) {
+    if (marks < 0 || marks > 100 || isNaN(marks)) {
+        console.log("Invalid marks entered! Please enter marks between 0 and 100.");
+        return;
+    }
+
+    // Determine Pass or Fail (e.g., passing mark is 40)
+    let status = (marks >= 40) ? "Pass" : "Fail";
+
+    // Invoke the callback function and pass marks and status to it
+    callback(marks, status);
+}
+
+// 2. Callback function to display the result
+function displayResult(marks, result) {
+    console.log("Marks Obtained:", marks, "| Final Result:", result);
+}
+
+// 3. Call the main function by passing marks and the callback function
+evaluateResult(78, displayResult);
+evaluateResult(32, displayResult);
+
+// Optional: Passing an anonymous inline callback function
+evaluateResult(55, function(marks, result) {
+    console.log("Student scored " + marks + " -> Status: " + result);
+});
