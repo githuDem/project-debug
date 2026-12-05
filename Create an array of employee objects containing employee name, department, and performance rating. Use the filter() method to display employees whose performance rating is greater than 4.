@@ -1,0 +1,22 @@
+// 1. Create an array of employee objects
+const employees = [
+    { name: "Rahul Sharma", department: "IT", rating: 4.5 },
+    { name: "Priya Verma", department: "HR", rating: 3.8 },
+    { name: "Amit Patel", department: "Finance", rating: 4.2 },
+    { name: "Sneha Gupta", department: "Marketing", rating: 4.0 },
+    { name: "Vikram Singh", department: "Operations", rating: 4.8 }
+];
+
+// 2. Use filter() to get employees with rating greater than 4
+const topPerformers = employees.filter(function(emp) {
+    return emp.rating > 4;
+});
+
+// 3. Display the matching employees
+console.log("Employees with Performance Rating > 4:");
+console.log(topPerformers);
+
+// Optional: Clean loop to print each matching employee nicely
+topPerformers.forEach(function(emp) {
+    console.log(emp.name + " (" + emp.department + ") - Rating: " + emp.rating);
+});
